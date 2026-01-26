@@ -12,7 +12,6 @@ Route::get('/', function () {
         : view('welcome');
 })->name('home');
 
-// opzionale: per compatibilità Breeze
 Route::get('/dashboard', function () {
     return redirect()->route('boards.index');
 })->middleware(['auth'])->name('dashboard');

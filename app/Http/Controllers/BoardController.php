@@ -16,7 +16,6 @@ class BoardController extends Controller
             ->latest()
             ->get();
 
-        // includi anche le owner boards se vuoi:
         $owned = $request->user()->ownedBoards()->latest()->get();
 
         return view('boards.index', [
@@ -41,7 +40,6 @@ class BoardController extends Controller
             'owner_id' => $request->user()->id,
         ]);
 
-        // l'owner è anche "member" in pivot (comodo per query unificate)
         $board->members()->syncWithoutDetaching([
             $request->user()->id => ['role' => 'owner']
         ]);
